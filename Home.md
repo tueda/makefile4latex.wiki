@@ -6,13 +6,15 @@ echo 'TOOLCHAIN = platex_dvipdfmx' >.latex.mk
 ```
 The default is `TOOLCHAIN = pdflatex`: it may be incompatible with documents prepared for pLaTeX.
 If you need to typeset Japanese LaTeX documents with `pdflatex`,
-see [this page](https://qiita.com/zr_tex8r/items/cdaac1500718eb9fa330).
+see [this page (in Japanese)](https://qiita.com/zr_tex8r/items/cdaac1500718eb9fa330).
 
 Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact can easily cause troubles, for example, a wrong layout of graphics.
 
+To embed all fonts into a PDF file, perhaps you also need to configure the `DVIPDF_OPT` variable (used for the command line options for `dvipdfmx`). See also [this page (in Japanese)](https://texwiki.texjp.org/?dvipdfmx%2F%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A) for `dvipdfmx` font settings. You might find the [`pdffonts`](http://manpages.ubuntu.com/manpages/bionic/man1/pdffonts.1.html) utility convenient to check if all fonts are correctly embedded.
+
 ## KAKENHI LaTeX
 
-To initialize a Git repository with [KAKENHI LaTeX](http://osksn2.hep.sci.osaka-u.ac.jp/%7Etaku/kakenhiLaTeX/), after downloading a zip file for your proposal, type the following commands (for example, with `kiban_c_utf_single_20180907.zip`):
+To initialize a Git repository with [KAKENHI LaTeX (in Japanese)](http://osksn2.hep.sci.osaka-u.ac.jp/%7Etaku/kakenhiLaTeX/), after downloading a zip file for your proposal, type the following commands (for example, with `kiban_c_utf_single_20180907.zip`):
 ```shell
 unzip kiban_c_utf_single_20180907.zip
 cd kiban_c_utf_single
