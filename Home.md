@@ -20,7 +20,7 @@ TOOLCHAIN = platex_dvipdfmx
 
 # Use MS fonts on WSL/Cygwin.
 
-CLEANFILES = msfonts.map msmincho.ttc msgothic.ttc
+MOSTLYCLEANFILES = msfonts.map msmincho.ttc msgothic.ttc
 
 ifeq ($(wildcard msfonts.map),)
 $(shell echo 'rml    H   :0:msmincho.ttc'  >msfonts.map)
@@ -53,7 +53,7 @@ ifneq ($(and $(wildcard msfonts.map),$(wildcard msmincho.ttc),$(wildcard msgothi
 DVIPDF_OPT = -f msfonts.map
 endif
 ```
-You may want to put the files to be cleaned (specified by `CLEANFILES`) into your `.gitignore`.
+You may want to put the files to be cleaned (specified by `MOSTLYCLEANFILES`) into your `.gitignore`.
 
 ## KAKENHI LaTeX
 
