@@ -12,6 +12,49 @@ Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact c
 
 To embed all fonts into a PDF file, you probably also need to configure the `DVIPDF_OPT` variable (used for the command line options for `dvipdfmx`). See also [this page (in Japanese)](https://texwiki.texjp.org/?dvipdfmx%2F%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A) for `dvipdfmx` font settings. You might find the [`pdffonts`](http://manpages.ubuntu.com/manpages/bionic/man1/pdffonts.1.html) utility convenient to check if all fonts are correctly embedded.
 
+## MS fonts on WSL/Cygwin
+
+The following configuration in `.latex.mk` embeds MS fonts with TeX Live on WSL/Cygwin:
+```make
+TOOLCHAIN = platex_dvipdfmx
+
+# Use MS fonts on WSL/Cygwin.
+
+CLEANFILES = msfonts.map msmincho.ttc msgothic.ttc
+
+ifeq ($(wildcard msfonts.map),)
+$(shell echo 'rml    H   :0:msmincho.ttc'  >msfonts.map)
+$(shell echo 'rmlv   V   :0:msmincho.ttc' >>msfonts.map)
+$(shell echo 'gbm    H   :0:msgothic.ttc' >>msfonts.map)
+$(shell echo 'gbmv   V   :0:msgothic.ttc' >>msfonts.map)
+endif
+
+ifeq ($(wildcard msmincho.ttc),)
+ifneq ($(wildcard /mnt/c/Windows/Fonts/msmincho.ttc),)
+$(shell ln -s /mnt/c/Windows/Fonts/msmincho.ttc .)
+else
+ifneq ($(wildcard /cygdrive/c/Windows/Fonts/msmincho.ttc),)
+$(shell ln -s /cygdrive/c/Windows/Fonts/msmincho.ttc .)
+endif
+endif
+endif
+
+ifeq ($(wildcard msgothic.ttc),)
+ifneq ($(wildcard /mnt/c/Windows/Fonts/msgothic.ttc),)
+$(shell ln -s /mnt/c/Windows/Fonts/msgothic.ttc .)
+else
+ifneq ($(wildcard /cygdrive/c/Windows/Fonts/msgothic.ttc),)
+$(shell ln -s /cygdrive/c/Windows/Fonts/msgothic.ttc .)
+endif
+endif
+endif
+
+ifneq ($(and $(wildcard msfonts.map),$(wildcard msmincho.ttc),$(wildcard msgothic.ttc)),)
+DVIPDF_OPT = -f msfonts.map
+endif
+```
+
+
 ## KAKENHI LaTeX
 
 To initialize a Git repository with [KAKENHI LaTeX (in Japanese)](http://osksn2.hep.sci.osaka-u.ac.jp/%7Etaku/kakenhiLaTeX/), after downloading a zip file for your proposal, type the following commands (for example, with `kiban_c_utf_single_20180907.zip`):
