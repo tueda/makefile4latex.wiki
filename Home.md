@@ -66,5 +66,5 @@ echo 'TOOLCHAIN = platex_dvipdfmx' >.latex.mk
 git init
 make upgrade
 make kiban_c.tar.gz
-git add -f Makefile .latex.mk .gitignore $(tar tf kiban_c.tar.gz)
+git add -f Makefile .latex.mk .gitignore $(tar tf kiban_c.tar.gz | sed '/\/$/d')
 ```
