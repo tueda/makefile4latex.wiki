@@ -31,20 +31,20 @@ endif
 
 ifeq ($(wildcard msmincho.ttc),)
 ifneq ($(wildcard /mnt/c/Windows/Fonts/msmincho.ttc),)
-$(shell ln -s /mnt/c/Windows/Fonts/msmincho.ttc .)
+$(shell ln -s /mnt/c/Windows/Fonts/msmincho.ttc)
 else
 ifneq ($(wildcard /cygdrive/c/Windows/Fonts/msmincho.ttc),)
-$(shell ln -s /cygdrive/c/Windows/Fonts/msmincho.ttc .)
+$(shell ln -s /cygdrive/c/Windows/Fonts/msmincho.ttc)
 endif
 endif
 endif
 
 ifeq ($(wildcard msgothic.ttc),)
 ifneq ($(wildcard /mnt/c/Windows/Fonts/msgothic.ttc),)
-$(shell ln -s /mnt/c/Windows/Fonts/msgothic.ttc .)
+$(shell ln -s /mnt/c/Windows/Fonts/msgothic.ttc)
 else
 ifneq ($(wildcard /cygdrive/c/Windows/Fonts/msgothic.ttc),)
-$(shell ln -s /cygdrive/c/Windows/Fonts/msgothic.ttc .)
+$(shell ln -s /cygdrive/c/Windows/Fonts/msgothic.ttc)
 endif
 endif
 endif
