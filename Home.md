@@ -1,3 +1,11 @@
+## PS/DVI files as the target
+
+In the default configuration, the Makefile tries to create PDF files. This can be changed by setting `default_target` to `dvi` or `ps`, for example:
+```shell
+echo 'default_target = ps' >.latex.mk
+```
+
+
 ## LaTeX with Japanese
 
 Perhaps you want to change `TOOLCHAIN` such that PDF files are generated as `tex` -> `dvi` -> `pdf`:
@@ -11,6 +19,7 @@ see [this page (in Japanese)](https://qiita.com/zr_tex8r/items/cdaac1500718eb9fa
 Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact can easily cause troubles, for example, a wrong layout of graphics.
 
 To embed all fonts into a PDF file, you probably also need to configure the `DVIPDF_OPT` variable (used for the command line options for `dvipdfmx`). See also [this page (in Japanese)](https://texwiki.texjp.org/?dvipdfmx%2F%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A) for `dvipdfmx` font settings. You might find the [`pdffonts`](http://manpages.ubuntu.com/manpages/bionic/man1/pdffonts.1.html) utility convenient to check if all fonts are correctly embedded.
+
 
 ## MS fonts on WSL/Cygwin
 
@@ -54,6 +63,7 @@ DVIPDF_OPT = -f msfonts.map
 endif
 ```
 You may want to put the files to be cleaned (specified by `MOSTLYCLEANFILES`) into your `.gitignore`.
+
 
 ## KAKENHI LaTeX
 
