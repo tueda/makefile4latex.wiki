@@ -1,11 +1,3 @@
-## PS/DVI files as the target
-
-In the default configuration, the Makefile tries to create PDF files. This can be changed by setting `default_target` to `ps` or `dvi`. For example:
-```shell
-echo 'default_target = ps' >.latex.mk
-```
-
-
 ## LaTeX with Japanese
 
 Perhaps you want to change `TOOLCHAIN` such that PDF files are generated as `tex` -> `dvi` -> `pdf`:
