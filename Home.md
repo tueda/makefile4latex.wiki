@@ -1,3 +1,11 @@
+## Enabling SyncTeX
+
+If you want to use an editor and a PDF viewer that support [SyncTeX](https://github.com/jlaurens/synctex):
+```shell
+echo 'LATEX_OPT += -synctex=1' >.latex.mk
+```
+
+
 ## LaTeX with Japanese
 
 Perhaps you want to change `TOOLCHAIN` such that PDF files are generated as `tex` -> `dvi` -> `pdf`:
