@@ -2,7 +2,7 @@
 
 If you want to use an editor and a PDF viewer that support [SyncTeX](https://github.com/jlaurens/synctex):
 ```shell
-echo 'LATEX_OPT += -synctex=1' >.latex.mk
+echo 'LATEX_OPT += -synctex=1' >>.latex.mk
 ```
 
 
@@ -10,7 +10,7 @@ echo 'LATEX_OPT += -synctex=1' >.latex.mk
 
 Perhaps you want to change `TOOLCHAIN` such that PDF files are generated as `tex` -> `dvi` -> `pdf`:
 ```shell
-echo 'TOOLCHAIN = platex_dvipdfmx' >.latex.mk
+echo 'TOOLCHAIN = platex_dvipdfmx' >>.latex.mk
 ```
 The default is `TOOLCHAIN = pdflatex`: it may be incompatible with documents prepared for pLaTeX.
 If you need to typeset Japanese LaTeX documents with `pdflatex`,
@@ -72,7 +72,7 @@ To initialize a Git repository with [KAKENHI LaTeX (in Japanese)](http://osksn2.
 unzip kiban_c_utf_single_20180907.zip
 cd kiban_c_utf_single
 wget https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile
-echo 'TOOLCHAIN = platex_dvipdfmx' >.latex.mk
+echo 'TOOLCHAIN = platex_dvipdfmx' >>.latex.mk
 git init
 make upgrade
 make kiban_c.tar.gz
