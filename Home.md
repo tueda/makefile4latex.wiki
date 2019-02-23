@@ -28,7 +28,11 @@ The following configuration in `.latex.mk` embeds IPAex fonts with TeX Live:
 TOOLCHAIN = platex_dvipdfmx
 DVIPDF_OPT += -f ptex-ipaex.map
 ```
-
+The next one is for upLaTeX:
+```make
+TOOLCHAIN = uplatex_dvipdfmx
+DVIPDF_OPT += -f uptex-ipaex.map
+```
 
 ## Embedding MS fonts on WSL/Cygwin
 
