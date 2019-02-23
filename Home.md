@@ -21,9 +21,9 @@ To embed all fonts into a PDF file, you probably also need to configure the `DVI
 Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact may cause troubles, for example, a wrong layout of graphics, when one does copy-and-paste and juggling some preamble of LaTeX documents and forgets to remove `dvipdfmx` option of packages.
 
 
-## MS fonts on WSL/Cygwin
+## MS Japanese fonts on WSL/Cygwin
 
-The following configuration in `.latex.mk` embeds MS fonts with TeX Live on WSL/Cygwin:
+The following configuration in `.latex.mk` embeds MS Japanese fonts with TeX Live on WSL/Cygwin:
 ```make
 TOOLCHAIN = platex_dvipdfmx
 
