@@ -21,7 +21,16 @@ To embed all fonts into a PDF file, you probably also need to configure the `DVI
 Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact may cause troubles, for example, a wrong layout of graphics, when one does copy-and-paste and juggling some preamble of LaTeX documents and forgets to remove `dvipdfmx` option of packages.
 
 
-## MS Japanese fonts on WSL/Cygwin
+## Embedding IPAex fonts
+
+The following configuration in `.latex.mk` embeds IPAex fonts with TeX Live:
+```make
+TOOLCHAIN = platex_dvipdfmx
+DVIPDF_OPT += -f ptex-ipaex.map
+```
+
+
+## Embedding MS fonts on WSL/Cygwin
 
 The following configuration in `.latex.mk` embeds MS Japanese fonts with TeX Live on WSL/Cygwin:
 ```make
@@ -59,7 +68,7 @@ endif
 endif
 
 ifneq ($(and $(wildcard msfonts.map),$(wildcard msmincho.ttc),$(wildcard msgothic.ttc)),)
-DVIPDF_OPT = -f msfonts.map
+DVIPDF_OPT += -f msfonts.map
 endif
 ```
 You may want to put the files to be cleaned (specified by `MOSTLYCLEANFILES`) into your `.gitignore`.
