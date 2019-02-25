@@ -73,7 +73,6 @@ ifneq ($(and $(wildcard msfonts_tmp.map),$(wildcard msmincho_tmp.ttc),$(wildcard
 DVIPDF_OPT += -f msfonts_tmp.map
 endif
 ```
-You may want to put the files to be cleaned (specified by `MOSTLYCLEANFILES`) into your `.gitignore`.
 
 
 ## KAKENHI LaTeX
