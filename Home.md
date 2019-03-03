@@ -5,7 +5,7 @@ If you want to use an editor and a PDF viewer that support [SyncTeX](https://git
 echo 'LATEX_OPT += -synctex=1' >>.latex.mk
 ```
 
-## Using format files
+## Using format files to speed up typesetting
 
 Sometimes you may put too many things in preamble of LaTeX documents, which slows down typesetting. This can happen for example when you use the [beamer](https://ctan.org/pkg/beamer) class with many [TikZ](https://ctan.org/pkg/pgf) libraries. One option to speed up typesetting is to [use format files](https://tex.stackexchange.com/a/28045). Suppose you have the following `mybeamer.tex`:
 ```latex
