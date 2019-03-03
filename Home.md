@@ -5,6 +5,36 @@ If you want to use an editor and a PDF viewer that support [SyncTeX](https://git
 echo 'LATEX_OPT += -synctex=1' >>.latex.mk
 ```
 
+## Using a format file
+
+Sometimes you may put too many things in preamble of LaTeX documents, which slows down typesetting. This can happen for example when you use the [beamer](https://ctan.org/pkg/beamer) class with many [TikZ](https://ctan.org/pkg/pgf) libraries. One option to speed up typesetting is to [use format files](https://tex.stackexchange.com/a/28045). Suppose you have the following `mybeamer.tex`:
+```latex
+%&mybeamer
+\documentclass{beamer}
+\begin{document}
+\begin{frame}
+Your presentation here.
+\end{frame}
+\end{document}
+```
+The trick is `%&mybeamer` in the first line. This tells LaTeX to use `mybeamer.fmt` if exists. Now, with TeXLive, typing
+```shell
+make fmt
+```
+(or you can explicitly specify the target as `make mybeamer.fmt`) generates `mybeamer.fmt` from the preamble of `mybeamer.tex` with a help of [mylatexformat](https://ctan.org/pkg/mylatexformat). This is needed every time you modify anything in the preamble. If you have macros that may be often changed in the preamble, you can use the `\endofdump` command to stop dumping definitions into the format file, e.g.,
+```latex
+%&mybeamer
+\documentclass{beamer}
+\endofdump
+\newcommand{\mycommand}{This definition is not dumped into the format file.}
+\begin{document}
+\begin{frame}
+Your presentation here.
+\mycommand
+\end{frame}
+\end{document}
+```
+Note that some LaTeX packages are incompatible with dumping in format files and you may need to load them after `\endofdump`.
 
 ## LaTeX with Japanese
 
