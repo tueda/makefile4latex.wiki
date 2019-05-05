@@ -111,11 +111,13 @@ To initialize a Git repository with [KAKENHI LaTeX (in Japanese)](http://osksn2.
 ```shell
 unzip kiban_c_utf_single_20180907.zip
 cd kiban_c_utf_single
+NAME=kiban_c
 wget https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile
 echo 'TOOLCHAIN = platex_dvipdfmx' >>.latex.mk
+sed 's/.*demonstration/%&/' $NAME.tex >$NAME.tex.tmp; mv $NAME.tex.tmp $NAME.tex
 git init
 make upgrade
-make kiban_c.tar.gz
-git add -f Makefile .latex.mk .gitignore $(tar tf kiban_c.tar.gz | sed '/\/$/d')
+make $NAME.tar.gz
+git add -f Makefile .latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
 ```
 
