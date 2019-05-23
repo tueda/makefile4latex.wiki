@@ -1,3 +1,19 @@
+## Window title/hardstatus for make watch
+
+Put the following definitions into your `~/.latex.mk`.
+
+1. GNU screen title:
+```make
+set_title = \
+        case $$TERM in \
+                screen*) \
+                        printf '\033k'"$1"'\033\\';; \
+        esac
+```
+2. tmux:
+under investigation...
+
+
 ## Enabling SyncTeX
 
 If you want to use an editor and a PDF viewer that support [SyncTeX](https://github.com/jlaurens/synctex):
