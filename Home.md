@@ -11,7 +11,12 @@ set_title = \
         esac
 ```
 2. tmux:
-under investigation...
+```make
+set_title = \
+        if [ -n "$$TMUX" ]; then \
+                tmux rename-window "$1"; \
+        fi
+```
 
 
 ## Enabling SyncTeX
