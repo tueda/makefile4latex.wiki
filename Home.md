@@ -1,4 +1,4 @@
-## Window title/hardstatus for make watch
+## Window title for make watch
 
 Put the following definitions into your `~/.latex.mk`.
 
