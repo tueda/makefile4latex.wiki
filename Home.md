@@ -1,4 +1,16 @@
-## Window title for make watch
+## Use this repository as a Git submodule
+
+```shell
+git submodule add https://github.com/tueda/makefile4latex.git extern/makefile4latex
+ln -s extern/makefile4latex/Makefile
+ln -s extern/makefile4latex/.gitignore
+git add Makefile .gitignore
+```
+```shell
+git submodule update --init
+```
+
+## Window title for `make watch`
 
 Put the following definitions into your `~/.latex.mk`.
 
