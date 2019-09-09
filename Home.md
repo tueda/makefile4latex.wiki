@@ -154,3 +154,25 @@ make $NAME.tar.gz
 git add -f Makefile .latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
 ```
 
+
+## Continuous Integration with GitHub Actions
+
+```yaml
+name: Build LaTeX document
+on: [push]
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@master
+    - uses: xu-cheng/latex-action@master
+      with:
+        compiler: make
+        root_file: all
+        args: ""
+        extra_system_packages: make
+    - uses: actions/upload-artifact@master
+      with:
+        name: latex_artifact
+        path: my_doc.pdf
+```
