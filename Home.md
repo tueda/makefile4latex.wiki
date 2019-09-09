@@ -1,4 +1,4 @@
-## Use this repository as a Git submodule
+## Using this repository as a Git submodule
 
 ```shell
 git submodule add https://github.com/tueda/makefile4latex.git extern/makefile4latex
