@@ -40,7 +40,7 @@ echo 'LATEX_OPT += -synctex=1' >>.latex.mk
 
 ## Using format files to speed up typesetting
 
-Sometimes you may put too many things in preamble of LaTeX documents, which slows down typesetting. This can happen for example when you use the [beamer](https://ctan.org/pkg/beamer) class with many [TikZ](https://ctan.org/pkg/pgf) libraries. One option to speed up typesetting is to [use format files](https://tex.stackexchange.com/a/28045). Suppose you have the following `mybeamer.tex`:
+Sometimes you may put too many things in the preamble of LaTeX documents, which slows down typesetting. This can happen for example when you use the [beamer](https://ctan.org/pkg/beamer) class with many [TikZ](https://ctan.org/pkg/pgf) libraries. One option to speed up typesetting is to [use format files](https://tex.stackexchange.com/a/28045). Suppose you have the following `mybeamer.tex`:
 ```latex
 %&mybeamer
 \documentclass{beamer}
@@ -54,7 +54,7 @@ The trick is `%&mybeamer` in the first line. This tells LaTeX to use `mybeamer.f
 ```shell
 make fmt
 ```
-(or you can explicitly specify the target as `make mybeamer.fmt`) generates `mybeamer.fmt` from the preamble of `mybeamer.tex` with a help of [mylatexformat](https://ctan.org/pkg/mylatexformat). This is needed every time you modify anything in the preamble. If you have macros that may be often changed in the preamble, you can use the `\endofdump` command to stop dumping definitions into the format file, e.g.,
+(or you can explicitly specify the target as `make mybeamer.fmt`) generates `mybeamer.fmt` from the preamble of `mybeamer.tex` with the help of [mylatexformat](https://ctan.org/pkg/mylatexformat). This is needed every time you modify anything in the preamble. If you have macros that may be often changed in the preamble, you can use the `\endofdump` command to stop dumping definitions into the format file, e.g.,
 ```latex
 %&mybeamer
 \documentclass{beamer}
@@ -79,7 +79,7 @@ The default is `TOOLCHAIN = pdflatex`: it may be incompatible with documents pre
 If you need to typeset Japanese LaTeX documents with `pdflatex`,
 see [this page (in Japanese)](https://qiita.com/zr_tex8r/items/cdaac1500718eb9fa330).
 
-To embed all fonts into a PDF file, you probably also need to configure the system-wide font settings via `kanji-config-updmap-sys` or the `DVIPDF_OPT` variable per project, which is used for the command line options for `dvipdfmx`. See also [this page (in Japanese)](https://texwiki.texjp.org/?dvipdfmx%2F%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A) for `dvipdfmx` font settings. You might find the [`pdffonts`](http://manpages.ubuntu.com/manpages/bionic/man1/pdffonts.1.html) utility convenient to check if all fonts are correctly embedded.
+To embed all fonts into a PDF file, you probably also need to configure the system-wide font settings via `kanji-config-updmap-sys` or the `DVIPDF_OPT` variable per project, which is used for the command-line options for `dvipdfmx`. See also [this page (in Japanese)](https://texwiki.texjp.org/?dvipdfmx%2F%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88%E3%81%AE%E8%A8%AD%E5%AE%9A) for `dvipdfmx` font settings. You might find the [`pdffonts`](http://manpages.ubuntu.com/manpages/bionic/man1/pdffonts.1.html) utility convenient to check if all fonts are correctly embedded.
 
 Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact may cause troubles, for example, a wrong layout of graphics, when one does copy-and-paste and juggling some preamble of LaTeX documents and forgets to remove `dvipdfmx` option of packages.
 
