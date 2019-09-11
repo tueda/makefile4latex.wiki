@@ -10,6 +10,7 @@ git add Makefile .gitignore
 git submodule update --init
 ```
 
+
 ## Window title for `make watch`
 
 Put the following definitions into your `~/.latex.mk`.
@@ -37,6 +38,7 @@ If you want to use an editor and a PDF viewer that support [SyncTeX](https://git
 ```shell
 echo 'LATEX_OPT += -synctex=1' >>.latex.mk
 ```
+
 
 ## Using format files to speed up typesetting
 
@@ -68,6 +70,27 @@ Your presentation here.
 \end{document}
 ```
 Note that some LaTeX packages are incompatible with dumping in format files and you may need to load them after `\endofdump`.
+
+
+## Externalizing TikZ graphics to speed up typesetting
+
+You can use `\tikzexternalize` in the preamble in your LaTeX document
+```tex
+\usetikzlibrary{external}
+\tikzexternalize[prefix=tikzcache/]
+```
+with the following configuration in `.latex.mk`:
+```make
+LATEX_OPT += -shell-escape
+
+PREREQUISITE += tikzcache
+
+MOSTLYCLEANDIRS += tikzcache
+
+tikzcache:
+	mkdir -p tikzcache
+```
+
 
 ## LaTeX with Japanese
 
