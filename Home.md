@@ -187,14 +187,14 @@ jobs:
   build_latex:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v2
     - uses: xu-cheng/latex-action@master
       with:
         compiler: make
         root_file: all
         args: ""
         extra_system_packages: make
-    - uses: actions/upload-artifact@master
+    - uses: actions/upload-artifact@v1
       with:
         name: latex_artifact
         path: my_doc.pdf
