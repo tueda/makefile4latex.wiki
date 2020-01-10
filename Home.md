@@ -199,3 +199,16 @@ jobs:
         name: latex_artifact
         path: my_doc.pdf
 ```
+
+
+## Continuous Integration with GitLab CI/CD
+
+```yaml
+build_latex:
+  image: mirisbowring/texlive_ctan_full:2019
+  script:
+    - make
+  artifacts:
+    paths:
+      - my_doc.pdf
+```
