@@ -36,7 +36,7 @@ set_title = \
 
 If you want to use an editor and a PDF viewer that support [SyncTeX](https://github.com/jlaurens/synctex):
 ```shell
-echo 'LATEX_OPT += -synctex=1' >>.latex.mk
+echo 'LATEX_OPT += -synctex=1' >>latex.mk
 ```
 
 
@@ -79,7 +79,7 @@ You can use `\tikzexternalize` in the preamble in your LaTeX document
 \usetikzlibrary{external}
 \tikzexternalize[prefix=tikzcache/]
 ```
-with the following configuration in `.latex.mk`:
+with the following configuration in `latex.mk`:
 ```make
 LATEX_OPT += -shell-escape
 
@@ -96,7 +96,7 @@ tikzcache:
 
 Perhaps you want to change `TOOLCHAIN` such that PDF files are generated as `tex` -> `dvi` -> `pdf`:
 ```shell
-echo 'TOOLCHAIN = platex_dvipdfmx' >>.latex.mk
+echo 'TOOLCHAIN = platex_dvipdfmx' >>latex.mk
 ```
 The default is `TOOLCHAIN = pdflatex`: it may be incompatible with documents prepared for pLaTeX.
 If you need to typeset Japanese LaTeX documents with `pdflatex`,
@@ -109,7 +109,7 @@ Note that [arXiv](https://arxiv.org/) does *not* support `dvipdfmx`. This fact m
 
 ## Embedding IPAex fonts
 
-The following configuration in `.latex.mk` embeds IPAex fonts with TeX Live:
+The following configuration in `latex.mk` embeds IPAex fonts with TeX Live:
 ```make
 TOOLCHAIN = platex_dvipdfmx
 DVIPDF_OPT += -f ptex-ipaex.map
@@ -122,7 +122,7 @@ DVIPDF_OPT += -f uptex-ipaex.map
 
 ## Embedding MS fonts on WSL/Cygwin
 
-The following configuration in `.latex.mk` embeds MS Japanese fonts with TeX Live on WSL/Cygwin:
+The following configuration in `latex.mk` embeds MS Japanese fonts with TeX Live on WSL/Cygwin:
 ```make
 TOOLCHAIN = platex_dvipdfmx
 
@@ -169,12 +169,12 @@ unzip kiban_c_utf_single_20180907.zip
 cd kiban_c_utf_single
 NAME=kiban_c
 wget https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile
-echo 'TOOLCHAIN = platex_dvipdfmx' >>.latex.mk
+echo 'TOOLCHAIN = platex_dvipdfmx' >>latex.mk
 sed 's/.*demonstration/%&/' $NAME.tex >$NAME.tex.tmp; mv $NAME.tex.tmp $NAME.tex
 git init
 make upgrade
 make $NAME.tar.gz
-git add -f Makefile .latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
+git add -f Makefile latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
 ```
 
 
