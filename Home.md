@@ -1,3 +1,12 @@
+## Downloading Makefile by make
+
+The main [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile) in this repository is all-in-one by design, but this means the file size is rather big. One may hesitate to put such a big file into a small project. There is an option: you can put a relatively small [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile), which downloads the main `Makefile` by `wget` or `curl` (cached for later use) and then builds your documents.
+
+```shell
+wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
+```
+
+
 ## Using this repository as a Git submodule
 
 ```shell
