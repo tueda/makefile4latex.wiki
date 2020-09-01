@@ -20,6 +20,42 @@ git submodule update --init
 ```
 
 
+## Continuous Integration with GitHub Actions
+
+```yaml
+name: Build LaTeX document
+on: [push]
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - uses: xu-cheng/latex-action@master
+      with:
+        compiler: make
+        root_file: all
+        args: ""
+        extra_system_packages: make
+    - uses: actions/upload-artifact@v1
+      with:
+        name: latex_artifact
+        path: my_doc.pdf
+```
+
+
+## Continuous Integration with GitLab CI/CD
+
+```yaml
+build_latex:
+  image: mirisbowring/texlive_ctan_full:2019
+  script:
+    - make
+  artifacts:
+    paths:
+      - my_doc.pdf
+```
+
+
 ## Window title for `make watch`
 
 Put the following definitions into your `~/.latex.mk`.
@@ -184,40 +220,4 @@ git init
 make upgrade
 make $NAME.tar.gz
 git add -f Makefile latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
-```
-
-
-## Continuous Integration with GitHub Actions
-
-```yaml
-name: Build LaTeX document
-on: [push]
-jobs:
-  build_latex:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v2
-    - uses: xu-cheng/latex-action@master
-      with:
-        compiler: make
-        root_file: all
-        args: ""
-        extra_system_packages: make
-    - uses: actions/upload-artifact@v1
-      with:
-        name: latex_artifact
-        path: my_doc.pdf
-```
-
-
-## Continuous Integration with GitLab CI/CD
-
-```yaml
-build_latex:
-  image: mirisbowring/texlive_ctan_full:2019
-  script:
-    - make
-  artifacts:
-    paths:
-      - my_doc.pdf
 ```
