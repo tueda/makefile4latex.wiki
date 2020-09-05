@@ -55,6 +55,32 @@ build_latex:
       - my_doc.pdf
 ```
 
+## VSCode (LaTeX Workshop)
+
+```json
+    "latex-workshop.latex.recipes": [
+    
+        {
+            "name": "make",
+            "tools": [
+                "make"
+            ]
+        },
+        
+    ],    
+    "latex-workshop.latex.tools": [
+    
+        {
+            "name": "make",
+            "command": "make",
+            "args": [
+                "%DOCFILE%.pdf",
+            ]
+        },
+        
+    ],
+```
+
 
 ## Window title for `make watch`
 
