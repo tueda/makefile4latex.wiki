@@ -1,10 +1,21 @@
-## Downloading Makefile by make
+## Downloading Makefile on demand
 
 The main [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile) in this repository is all-in-one by design, but this means the file size is rather big. One may hesitate to put such a big file into a small project. There is an option: you can put a relatively small [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile), which downloads the main `Makefile` by `wget` or `curl` (cached for later use) and then builds your documents.
 
 ```shell
 wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
 ```
+
+By default, the main `Makefile` in the `master` branch will be downloaded and used. One can specify which revision should be used by setting `MAKEFILE4LATEX_REVISION ` in `latex.mk`:
+```shell
+echo 'MAKEFILE4LATEX_REVISION = v0.1.0' >>latex.mk
+```
+
+One can also specify the cache location for the downloaded `Makefile`, for example,
+```shell
+echo 'MAKEFILE4LATEX_CACHE= cache' >>latex.mk
+```
+sets the cache directory to the `cache` directory in the current directory. The default cache location is `$(HOME)/.cache/makefile4latex` on Linux and `$(HOME)/Library/Caches/makefile4latex` on macOS, respectively.
 
 
 ## Using this repository as a Git submodule
