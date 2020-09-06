@@ -1,6 +1,6 @@
 ## Downloading Makefile on demand
 
-The main [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile) in this repository is all-in-one by design, but this means the file size is rather big. One may hesitate to put such a big file into a small project. There is an option: you can put a relatively small [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile), which downloads the main `Makefile` by `wget` or `curl` (cached for later use) and then builds your documents.
+The main [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile) in this repository is all-in-one by design, but this means the file size is rather big. One may hesitate to put such a big file into a small project. There is an option: one can put a relatively small [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile), which downloads the main `Makefile` by `wget` or `curl` (cached for later use) and then builds documents.
 
 ```shell
 wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
@@ -20,12 +20,16 @@ sets the cache directory to the `cache` directory in the current directory. The 
 
 ## Using this repository as a Git submodule
 
+It is also possible to include this repository as a Git submodule:
+
 ```shell
 git submodule add https://github.com/tueda/makefile4latex.git extern/makefile4latex
 ln -s extern/makefile4latex/Makefile
 ln -s extern/makefile4latex/.gitignore
 git add Makefile .gitignore
 ```
+
+To ensure that the submodule is up to date: 
 ```shell
 git submodule update --init
 ```
