@@ -72,6 +72,8 @@ build_latex:
 
 ## VSCode (LaTeX Workshop)
 
+You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Workshop Extension](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) by editing your `settings.json`:
+
 ```json
     "latex-workshop.latex.recipes": [
     
@@ -89,6 +91,23 @@ build_latex:
             "name": "make",
             "command": "make",
             "args": [
+                "%DOCFILE%.pdf",
+            ]
+        },
+        
+    ],
+```
+
+If you are somehow using VSCode in Windows (without the Remote-WSL extension) and still want to use TeX Live installed on WSL:
+```json
+    "latex-workshop.latex.tools": [
+    
+        {
+            "name": "make",
+            "command": "wsl.exe",
+            "args": [
+                "-e",
+                "make",
                 "%DOCFILE%.pdf",
             ]
         },
