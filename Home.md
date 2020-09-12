@@ -13,7 +13,7 @@ echo 'MAKEFILE4LATEX_REVISION = v0.1.0' >>latex.mk
 
 One can also specify the cache location for the downloaded `Makefile`, for example,
 ```shell
-echo 'MAKEFILE4LATEX_CACHE= cache' >>latex.mk
+echo 'MAKEFILE4LATEX_CACHE = cache' >>latex.mk
 ```
 sets the cache directory to the `cache` directory in the current directory. The default cache location is `$(HOME)/.cache/makefile4latex` on Linux and `$(HOME)/Library/Caches/makefile4latex` on macOS, respectively.
 
