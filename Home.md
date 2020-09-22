@@ -225,6 +225,9 @@ TOOLCHAIN = uplatex_dvipdfmx
 DVIPDF_OPT += -f uptex-ipaex.map
 ```
 
+(Note: Another option would be to use the [PXchfon](https://ctan.org/pkg/pxchfon) package). 
+
+
 ## Embedding MS fonts on WSL/Cygwin
 
 The following configuration in `latex.mk` embeds MS Japanese fonts with TeX Live on WSL/Cygwin:
