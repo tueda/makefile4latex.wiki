@@ -8,7 +8,7 @@ wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
 
 By default, the main `Makefile` in the `master` branch will be downloaded and used. One can specify which revision should be used by setting `MAKEFILE4LATEX_REVISION ` in `latex.mk`:
 ```shell
-echo 'MAKEFILE4LATEX_REVISION = v0.3.0' >>latex.mk
+echo 'MAKEFILE4LATEX_REVISION = v0.3.1' >>latex.mk
 ```
 
 One can also specify the cache location for the downloaded `Makefile`, for example,
