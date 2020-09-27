@@ -3,13 +3,14 @@
 The main [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/Makefile) in this repository is all-in-one by design, but this means the file size is rather big. One may hesitate to put such a big file into a small project. There is an option: one can put a relatively small [`Makefile`](https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile), which downloads the main `Makefile` by `wget` or `curl` (cached for later use) and then builds documents.
 
 ```shell
-wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
+curl -O https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
 ```
 
 By default, the main `Makefile` in the `master` branch will be downloaded and used. One can specify which revision should be used by setting `MAKEFILE4LATEX_REVISION ` in `latex.mk`:
 ```shell
-echo 'MAKEFILE4LATEX_REVISION = v0.3.1' >>latex.mk
+echo 'MAKEFILE4LATEX_REVISION = ${revision}' >>latex.mk
 ```
+where you should replace `${revision}` with a version number prefixed by `v` (i.e., one of the [available tags](https://github.com/tueda/makefile4latex/tags)), a branch name or any commit hash.
 
 One can also specify the cache location for the downloaded `Makefile`, for example,
 ```shell
@@ -277,7 +278,7 @@ unzip kiban_c_utf_single_20180907.zip
 cd kiban_c_utf_single
 # Initialize the repository.
 git init
-wget https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
+curl -O https://raw.githubusercontent.com/tueda/makefile4latex/master/get/Makefile
 make upgrade  # downloads .gitignore
 echo 'TOOLCHAIN = platex_dvipdfmx' >latex.mk
 # Find dependencies of the main file.
