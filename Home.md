@@ -194,7 +194,7 @@ PREREQUISITE += tikzcache
 MOSTLYCLEANDIRS += tikzcache
 
 tikzcache:
-	mkdir -p tikzcache
+	mkdir -p tikzcache $(if $(BUILDDIR),$(BUILDDIR)/tikzcache)
 ```
 
 
