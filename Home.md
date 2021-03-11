@@ -73,36 +73,31 @@ build_latex:
 
 ## VSCode (LaTeX Workshop)
 
-You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Workshop Extension](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) by editing your `settings.json`:
+You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Workshop Extension](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) by adding items for [`latex-workshop.latex.recipes` and `latex-workshop.latex.tools`](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-recipes) in your `settings.json`:
 
 ```json
     "latex-workshop.latex.recipes": [
-    
         {
             "name": "make",
             "tools": [
                 "make"
             ]
-        },
-        
+        }
     ],    
     "latex-workshop.latex.tools": [
-    
         {
             "name": "make",
             "command": "make",
             "args": [
                 "%DOCFILE%.pdf",
             ]
-        },
-        
+        }
     ],
 ```
 
 If you are somehow using VSCode in Windows (without the Remote-WSL extension) and still want to use TeX Live installed on WSL:
 ```json
     "latex-workshop.latex.tools": [
-    
         {
             "name": "make",
             "command": "wsl.exe",
@@ -111,10 +106,10 @@ If you are somehow using VSCode in Windows (without the Remote-WSL extension) an
                 "make",
                 "%DOCFILE%.pdf",
             ]
-        },
-        
+        }
     ],
 ```
+You may also want to check the value of [`latex-workshop.latex.recipe.default`](https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile#latex-workshoplatexrecipedefault).
 
 
 ## Window title for `make watch`
