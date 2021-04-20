@@ -75,7 +75,7 @@ cache:
 
 lint:
   before_script:
-    - apt-get update && apt-get install -y aspell  # if you use GNU Aspell
+    - apt-get update && apt-get install -y hunspell  # if you use Hunspell
   script:
     - make lint
 
