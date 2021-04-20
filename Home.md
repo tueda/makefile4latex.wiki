@@ -62,13 +62,40 @@ jobs:
 ## Continuous Integration with GitLab CI/CD
 
 ```yaml
-build_latex:
-  image: mirisbowring/texlive_ctan_full:2019
+image: texlive/texlive:latest
+
+variables:
+  MAKEFLAGS: COLOR=always
+  MAKEFILE4LATEX_CACHE: cache
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}  # if you don't have any other caches and so you can share it across the same branch
+  paths:
+    - cache
+
+lint:
+  before_script:
+    - apt-get update && apt-get install -y aspell  # if you use GNU Aspell
+  script:
+    - make lint
+
+typeset:
   script:
     - make
   artifacts:
     paths:
-      - my_doc.pdf
+      - "*.pdf"
+    exclude:
+      - "*-converted-to.pdf"
+    expire_in: 1 week
+
+dist:
+  script:
+    - make dist
+  artifacts:
+    paths:
+      - "*.tar.gz"
+    expire_in: 1 week
 ```
 
 ## VSCode (LaTeX Workshop)
