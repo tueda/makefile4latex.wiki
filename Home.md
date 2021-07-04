@@ -36,6 +36,13 @@ git submodule update --init
 ```
 
 
+## Cookiecutter template
+
+```bash
+cookiecutter gh:tueda/cookiecutter-latex-makefile
+```
+
+
 ## Continuous Integration with GitHub Actions
 
 ```yaml
