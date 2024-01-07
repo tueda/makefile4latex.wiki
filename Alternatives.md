@@ -9,6 +9,5 @@
 
 ## Makefiles
 
-- [latex-make](https://gforge.inria.fr/projects/latex-utils/)
-  [[CTAN]](https://www.ctan.org/pkg/latex-make)
+- [latex-make](https://gitlab.inria.fr/latex-utils/latex-make) [[CTAN]](https://www.ctan.org/pkg/latex-make)
 - [shiblon/latex-makefile](https://github.com/shiblon/latex-makefile)
