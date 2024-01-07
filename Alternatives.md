@@ -2,7 +2,7 @@
 
 ## Tools
 
-- [latexmk](http://personal.psu.edu/jcc8/software/latexmk/) [[CTAN]](https://www.ctan.org/pkg/latexmk)
+- [latexmk](https://www.cantab.net/users/johncollins/latexmk/index.html) [[CTAN]](https://www.ctan.org/pkg/latexmk)
 - [arara](https://gitlab.com/islandoftex/arara) [[CTAN]](https://www.ctan.org/pkg/arara)
 - [ClutTeX](https://github.com/minoki/cluttex) [[CTAN]](https://www.ctan.org/pkg/cluttex)
 - [llmk](https://github.com/wtsnjp/llmk) [[CTAN]](https://www.ctan.org/pkg/light-latex-make)
