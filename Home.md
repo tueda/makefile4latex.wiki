@@ -122,7 +122,9 @@ You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Works
             "name": "make",
             "command": "make",
             "args": [
-                "%DOCFILE%.pdf",
+                "-C",
+                "%DIR%",
+                "%DOCFILE%.pdf"
             ]
         }
     ],
