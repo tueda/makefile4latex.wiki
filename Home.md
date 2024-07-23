@@ -302,6 +302,9 @@ endif
 
 ## KAKENHI LaTeX
 
+A [cookiecutter template](https://github.com/tueda/cookiecutter-kakenhi-latex-makefile) is available.
+
+<!--
 To initialize a Git repository with [KAKENHI LaTeX (in Japanese)](http://osksn2.hep.sci.osaka-u.ac.jp/%7Etaku/kakenhiLaTeX/), after downloading a zip file for your proposal, type the following commands (for example, with `kiban_c_utf_single_20180907.zip`):
 ```shell
 unzip kiban_c_utf_single_20180907.zip
@@ -317,3 +320,4 @@ sed 's/.*demonstration/%&/' $NAME.tex >$NAME.tex.tmp; mv $NAME.tex.tmp $NAME.tex
 make $NAME.tar.gz  # contains only required files.
 git add -f Makefile latex.mk .gitignore $(tar tf $NAME.tar.gz | sed '/\/$/d')
 ```
+-->
