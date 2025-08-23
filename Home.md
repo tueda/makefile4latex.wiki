@@ -111,7 +111,7 @@ You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Works
 ```json
     "latex-workshop.latex.recipes": [
         {
-            "name": "make",
+            "name": "make 🔃",
             "tools": [
                 "make"
             ]
@@ -124,6 +124,7 @@ You can use `make`, instead of `latexmk`, within [Visual Studio Code LaTeX Works
             "args": [
                 "-C",
                 "%DIR%",
+                "USE_LATEX_WORKSHOP=1",
                 "%DOCFILE%.pdf"
             ]
         }
