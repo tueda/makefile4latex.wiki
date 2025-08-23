@@ -140,6 +140,7 @@ If you are somehow using VSCode in Windows (without the Remote-WSL extension) an
             "args": [
                 "-e",
                 "make",
+                "USE_LATEX_WORKSHOP=1",
                 "%DOCFILE%.pdf",
             ]
         }
